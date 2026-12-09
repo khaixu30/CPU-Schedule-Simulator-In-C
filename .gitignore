@@ -1,0 +1,21 @@
+# Compiled C artifacts
+core/build/
+*.o
+*.exe
+*.out
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime logs & temp files
+logs/
+*.log
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
