@@ -74,6 +74,12 @@ CPU Scheduling Simulator/
 
 ---
 
+## Diagram
+
+[![Architecture diagram of khaixu30/cpu-schedule-simulator-in-c](https://gitdiagram.com/khaixu30/cpu-schedule-simulator-in-c/diagram.png)](https://gitdiagram.com/khaixu30/cpu-schedule-simulator-in-c?utm_source=readme&utm_medium=picture)
+
+---
+
 ## Requirements (Linux)
 
 - **C Compiler & Make**: `gcc` (C11 support), `make`

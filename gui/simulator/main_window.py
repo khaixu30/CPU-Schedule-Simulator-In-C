@@ -224,15 +224,15 @@ class SchedulerApp(tk.Tk):
             foreground=t["TEXT"],
             fieldbackground=t["CARD"],
             borderwidth=0,
-            rowheight=30,
-            font=(self._mono_font, 9.5),
+            rowheight=26,
+            font=(self._mono_font, 10),
         )
         style.configure(
             "Sim.Treeview.Heading",
             background=t["SURFACE"],
             foreground=t["TEXT"],
             relief="flat",
-            padding=(8, 6),
+            padding=(6, 4),
             font=(self._ui_font, 9, "bold"),
         )
         style.map(
@@ -245,16 +245,16 @@ class SchedulerApp(tk.Tk):
     def _build_header(self, parent: tk.Frame) -> None:
         t = self._t
         outer = tk.Frame(parent, bg=t["BG"])
-        outer.pack(fill="x", padx=16, pady=(14, 0))
+        outer.pack(fill="x", padx=12, pady=(10, 0))
 
         bar = RoundedCard(
             outer,
             outer_bg=t["BG"],
             card_bg=t["CARD"],
             border_color=t["BORDER"],
-            radius=16,
-            pad_x=16,
-            pad_y=10,
+            radius=14,
+            pad_x=12,
+            pad_y=8,
             auto_height=True,
         )
         bar.pack(fill="x")
@@ -278,7 +278,7 @@ class SchedulerApp(tk.Tk):
         tk.Label(
             title_box,
             text="CPU Scheduling Simulator",
-            font=(self._ui_font, 13.5, "bold"),
+            font=(self._ui_font, 14, "bold"),
             bg=t["CARD"],
             fg=t["TEXT"],
         ).pack(anchor="w")
@@ -308,7 +308,7 @@ class SchedulerApp(tk.Tk):
                 nav_wrap.body,
                 text=lbl,
                 command=lambda k=key: self._switch_workspace(k),
-                font=(self._ui_font, 9.5, "bold"),
+                font=(self._ui_font, 10, "bold"),
                 outer_bg=t["SURFACE"],
                 fill=t["ACCENT"] if active else t["SURFACE"],
                 fg=t["ACCENT_FG"] if active else t["TEXT_SUB"],
@@ -401,20 +401,20 @@ class SchedulerApp(tk.Tk):
             parent,
             orient="horizontal",
             bg=t["BG"],
-            sashwidth=10,
+            sashwidth=6,
             sashrelief="flat",
             bd=0,
         )
-        paned.pack(fill="both", expand=True, padx=16, pady=(12, 8))
+        paned.pack(fill="both", expand=True, padx=12, pady=(8, 6))
 
         self._left_card = RoundedCard(
             paned,
             outer_bg=t["BG"],
             card_bg=t["CARD"],
             border_color=t["BORDER"],
-            radius=16,
-            pad_x=16,
-            pad_y=14,
+            radius=14,
+            pad_x=12,
+            pad_y=10,
         )
         right_wrap = tk.Frame(paned, bg=t["BG"])
 
@@ -426,7 +426,7 @@ class SchedulerApp(tk.Tk):
 
         # Bottom Rounded Status Bar
         s_outer = tk.Frame(parent, bg=t["BG"])
-        s_outer.pack(fill="x", side="bottom", padx=16, pady=(0, 12))
+        s_outer.pack(fill="x", side="bottom", padx=12, pady=(0, 8))
         sbar = RoundedCard(
             s_outer,
             outer_bg=t["BG"],
@@ -440,7 +440,7 @@ class SchedulerApp(tk.Tk):
         sbar.pack(fill="x")
         self._status_lbl = tk.Label(
             sbar.body, textvariable=self._status_var,
-            font=(self._ui_font, 9.5), bg=t["CARD"], fg=t["ACCENT"], anchor="w",
+            font=(self._ui_font, 10), bg=t["CARD"], fg=t["ACCENT"], anchor="w",
         )
         self._status_lbl.pack(fill="x")
 
@@ -595,7 +595,7 @@ class SchedulerApp(tk.Tk):
                 btn = RoundedButton(
                     prow, text=short,
                     command=lambda p=pname: self._load_c_preset(p),
-                    font=(self._ui_font, 8.5, "bold" if is_cur else "normal"),
+                    font=(self._ui_font, 9, "bold" if is_cur else "normal"),
                     outer_bg=t["CARD"],
                     fill=t["ACCENT_SOFT"] if is_cur else t["SURFACE"],
                     fg=t["ACCENT"] if is_cur else t["TEXT_SUB"],
@@ -630,12 +630,12 @@ class SchedulerApp(tk.Tk):
             tk.Label(
                 banner.body,
                 text="Single process detected. Clone into 4 mixed tasks to compare algorithms:",
-                font=(self._ui_font, 8.5), bg=t["AMBER_BG"], fg=t["AMBER"], anchor="w",
+                font=(self._ui_font, 9), bg=t["AMBER_BG"], fg=t["AMBER"], anchor="w",
             ).pack(side="left", padx=(0, 8))
             RoundedButton(
                 banner.body, text="Clone 4x",
                 command=self._clone_single_to_workload,
-                font=(self._ui_font, 8.5, "bold"), outer_bg=t["AMBER_BG"],
+                font=(self._ui_font, 9, "bold"), outer_bg=t["AMBER_BG"],
                 fill=t["AMBER"], fg="#0F172A", hover_fill=t["AMBER"],
                 radius=8, padx=10, pady=3,
             ).pack(side="right")
@@ -658,14 +658,14 @@ class SchedulerApp(tk.Tk):
         btns_ctrl.pack(side="right", anchor="ne")
         RoundedButton(
             btns_ctrl, text="+ Add", command=self._add_multi_c,
-            font=(self._ui_font, 8.5, "bold"), outer_bg=t["SURFACE"],
+            font=(self._ui_font, 9, "bold"), outer_bg=t["SURFACE"],
             fill=t["GREEN_BG"], fg=t["GREEN"], hover_fill=t["GREEN_BG"],
             outline=t["GREEN"], radius=8, padx=9, pady=4,
         ).pack(side="left", padx=(6, 0))
         if len(self._multi_c_items) > 1:
             RoundedButton(
                 btns_ctrl, text="Remove", command=self._del_multi_c,
-                font=(self._ui_font, 8.5, "bold"), outer_bg=t["SURFACE"],
+                font=(self._ui_font, 9, "bold"), outer_bg=t["SURFACE"],
                 fill=t["RED_BG"], fg=t["RED"], hover_fill=t["RED_BG"],
                 outline=t["RED"], radius=8, padx=9, pady=4,
             ).pack(side="left", padx=(6, 0))
@@ -682,7 +682,7 @@ class SchedulerApp(tk.Tk):
                 files_grid,
                 text=str(item["name"]),
                 command=lambda idx=i: self._select_multi_c(idx),
-                font=(self._mono_font, 8.5, "bold" if sel else "normal"),
+                font=(self._mono_font, 9, "bold" if sel else "normal"),
                 outer_bg=t["SURFACE"],
                 fill=t["ACCENT"] if sel else t["CARD"],
                 fg=t["ACCENT_FG"] if sel else t["TEXT_SUB"],
@@ -710,7 +710,7 @@ class SchedulerApp(tk.Tk):
             ("Priority:", self._mc_prio_var, 4),
         ):
             tk.Label(
-                meta, text=lbl, font=(self._ui_font, 8.5, "bold"),
+                meta, text=lbl, font=(self._ui_font, 9, "bold"),
                 bg=t["SURFACE"], fg=t["MUTED"],
             ).pack(side="left", padx=(0, 4))
             ec = RoundedCard(
@@ -875,7 +875,7 @@ class SchedulerApp(tk.Tk):
         t = self._t
         drawer = RoundedCard(
             parent, outer_bg=t["CARD"], card_bg=t["SURFACE"],
-            border_color=t["BORDER"], radius=12, pad_x=10, pad_y=8, height=175,
+            border_color=t["BORDER"], radius=12, pad_x=10, pad_y=6, auto_height=True,
         )
         drawer.pack(fill="x")
         self._c_drawer = drawer
@@ -892,7 +892,7 @@ class SchedulerApp(tk.Tk):
             btn = RoundedButton(
                 hdr, text=lbl,
                 command=lambda k=key: self._set_drawer_tab(k),
-                font=(self._ui_font, 8.5, "bold"),
+                font=(self._ui_font, 9, "bold"),
                 outer_bg=t["SURFACE"],
                 fill=t["CARD"] if active else t["SURFACE"],
                 fg=t["ACCENT"] if active else t["MUTED"],
@@ -905,12 +905,12 @@ class SchedulerApp(tk.Tk):
 
         self._drawer_text = tk.Text(
             drawer.body, bg=t["EDITOR_BG"], fg=t["TEXT_SUB"],
-            font=(self._mono_font, 9), relief="flat", bd=0, wrap="none", padx=10, pady=8,
+            font=(self._mono_font, 9), relief="flat", bd=0, wrap="none", padx=10, pady=6, height=7
         )
         sb = tk.Scrollbar(drawer.body, command=self._drawer_text.yview)
         self._drawer_text.configure(yscrollcommand=sb.set)
         sb.pack(side="right", fill="y")
-        self._drawer_text.pack(fill="both", expand=True)
+        self._drawer_text.pack(fill="x")
         self._render_drawer_content()
 
     def _set_drawer_tab(self, tab: str) -> None:
@@ -974,7 +974,7 @@ class SchedulerApp(tk.Tk):
         top.pack(fill="x", pady=(0, 12))
 
         tk.Label(
-            top, text="Simulation Mode:", font=(self._ui_font, 9.5, "bold"),
+            top, text="Simulation Mode:", font=(self._ui_font, 10, "bold"),
             bg=t["CARD"], fg=t["MUTED"],
         ).pack(side="left", padx=(0, 8))
         for key, lbl in (("compare", "Compare All 5"), ("single", "Single Algorithm")):
@@ -1017,13 +1017,13 @@ class SchedulerApp(tk.Tk):
         ).pack(side="left")
         RoundedButton(
             rbar, text="+ Add Row", command=self._add_manual_row,
-            font=(self._ui_font, 8.5, "bold"), outer_bg=t["CARD"],
+            font=(self._ui_font, 9, "bold"), outer_bg=t["CARD"],
             fill=t["GREEN_BG"], fg=t["GREEN"], hover_fill=t["GREEN_BG"],
             outline=t["GREEN"], radius=8, padx=10, pady=4,
         ).pack(side="right", padx=(6, 0))
         RoundedButton(
             rbar, text="Remove", command=self._del_manual_row,
-            font=(self._ui_font, 8.5, "bold"), outer_bg=t["CARD"],
+            font=(self._ui_font, 9, "bold"), outer_bg=t["CARD"],
             fill=t["RED_BG"], fg=t["RED"], hover_fill=t["RED_BG"],
             outline=t["RED"], radius=8, padx=10, pady=4,
         ).pack(side="right")
@@ -1043,8 +1043,8 @@ class SchedulerApp(tk.Tk):
             parent, outer_bg=t["CARD"], card_bg=t["CARD"],
             border_color=t["BORDER"], radius=12, pad_x=6, pad_y=6,
         )
-        scroll_wrap.pack(fill="both", expand=True, pady=(0, 12))
-        canvas = tk.Canvas(scroll_wrap.body, bg=t["CARD"], bd=0, highlightthickness=0)
+        scroll_wrap.pack(fill="x", pady=(0, 8))
+        canvas = tk.Canvas(scroll_wrap.body, bg=t["CARD"], bd=0, highlightthickness=0, height=min(len(self._manual_data), 8) * 38)
         sb = tk.Scrollbar(scroll_wrap.body, orient="vertical", command=canvas.yview)
         canvas.configure(yscrollcommand=sb.set)
         sb.pack(side="right", fill="y")
@@ -1062,7 +1062,7 @@ class SchedulerApp(tk.Tk):
             rf.pack(fill="x", pady=1)
             tk.Label(
                 rf, text=str(r_idx + 1), width=4,
-                font=(self._mono_font, 9.5), bg=rbg, fg=t["MUTED"],
+                font=(self._mono_font, 10), bg=rbg, fg=t["MUTED"],
             ).grid(row=0, column=0, padx=3, pady=4)
             entries: List[tk.Entry] = []
             for c_idx in range(5):
@@ -1089,7 +1089,7 @@ class SchedulerApp(tk.Tk):
         self._run_manual_btn.pack(side="left", fill="x", expand=True, padx=(0, 8))
         RoundedButton(
             btns, text="Reset", command=self._clear_manual,
-            font=(self._ui_font, 9.5, "bold"), outer_bg=t["CARD"],
+            font=(self._ui_font, 10, "bold"), outer_bg=t["CARD"],
             fill=t["RED_BG"], fg=t["RED"], hover_fill=t["RED_BG"],
             outline=t["RED"], radius=10, padx=16, pady=8,
         ).pack(side="left")
@@ -1155,7 +1155,7 @@ class SchedulerApp(tk.Tk):
         t = self._t
         # Top KPI Cards
         kpi_row = tk.Frame(parent, bg=t["BG"])
-        kpi_row.pack(fill="x", pady=(0, 12))
+        kpi_row.pack(fill="x", pady=(0, 8))
         self._kpi_cards: List[Tuple[tk.Label, tk.Label]] = []
         for idx, (title, accent_key) in enumerate([
             ("Best Algorithm", "GREEN"),
@@ -1165,7 +1165,7 @@ class SchedulerApp(tk.Tk):
         ]):
             card = RoundedCard(
                 kpi_row, outer_bg=t["BG"], card_bg=t["CARD"],
-                border_color=t["BORDER"], radius=14, pad_x=14, pad_y=10, auto_height=True,
+                border_color=t["BORDER"], radius=12, pad_x=12, pad_y=8, auto_height=True,
             )
             card.pack(side="left", fill="x", expand=True, padx=(0 if idx == 0 else 8, 0))
 
@@ -1175,17 +1175,17 @@ class SchedulerApp(tk.Tk):
             dot.pack(side="left", padx=(0, 6))
             dot.create_oval(1, 1, 9, 9, fill=t[accent_key], outline="")
             tk.Label(
-                top_line, text=title, font=(self._ui_font, 8.5, "bold"),
+                top_line, text=title, font=(self._ui_font, 9, "bold"),
                 bg=t["CARD"], fg=t["MUTED"], anchor="w",
             ).pack(side="left")
 
             val_lbl = tk.Label(
-                card.body, text="—", font=(self._ui_font, 14.5, "bold"),
+                card.body, text="—", font=(self._ui_font, 15, "bold"),
                 bg=t["CARD"], fg=t["TEXT"], anchor="w",
             )
             val_lbl.pack(fill="x")
             sub_lbl = tk.Label(
-                card.body, text="Awaiting simulation", font=(self._ui_font, 8.5),
+                card.body, text="Awaiting simulation", font=(self._ui_font, 9),
                 bg=t["CARD"], fg=t["MUTED"], anchor="w",
             )
             sub_lbl.pack(fill="x", pady=(2, 0))
@@ -1204,7 +1204,7 @@ class SchedulerApp(tk.Tk):
             btn = RoundedButton(
                 tab_bar, text=lbl,
                 command=lambda k=key: self._set_right_tab(k),
-                font=(self._ui_font, 9.5, "bold"),
+                font=(self._ui_font, 10, "bold"),
                 outer_bg=t["BG"],
                 fill=t["CARD"] if active else t["SURFACE"],
                 fg=t["ACCENT"] if active else t["MUTED"],
@@ -1302,7 +1302,7 @@ class SchedulerApp(tk.Tk):
         row1 = tk.Frame(ctrl.body, bg=t["CARD"])
         row1.pack(fill="x", pady=(0, 8))
         tk.Label(
-            row1, text="Scheduler:", font=(self._ui_font, 9.5, "bold"),
+            row1, text="Scheduler:", font=(self._ui_font, 10, "bold"),
             bg=t["CARD"], fg=t["MUTED"],
         ).pack(side="left", padx=(0, 8))
         self._live_algo_btns.clear()
@@ -1353,7 +1353,7 @@ class SchedulerApp(tk.Tk):
         spd.pack(side="left", padx=(0, 10))
 
         self._tick_lbl = tk.Label(
-            row2, text="Tick 0 / 0", font=(self._mono_font, 9.5, "bold"),
+            row2, text="Tick 0 / 0", font=(self._mono_font, 10, "bold"),
             bg=t["CARD"], fg=t["ACCENT"],
         )
         self._tick_lbl.pack(side="right", padx=(8, 0))

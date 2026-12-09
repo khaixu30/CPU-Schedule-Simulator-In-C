@@ -182,12 +182,12 @@ def draw_single_chart(
                         canvas.create_text(
                             (bx1 + bx2) / 2.0, y0 - bh - 4,
                             text=str(v), anchor="s",
-                            fill=t["TEXT_SUB"], font=(mono_font, 8.5),
+                            fill=t["TEXT_SUB"], font=(mono_font, 9),
                         )
 
                 canvas.create_text(
                     cx, y0 + 12, text=f"P{proc.pid}",
-                    anchor="n", fill=t["TEXT"], font=(ui_font, 9.5, "bold"),
+                    anchor="n", fill=t["TEXT"], font=(ui_font, 10, "bold"),
                 )
 
         summary = (
@@ -256,7 +256,7 @@ def draw_compare_chart(
         )
         canvas.create_text(
             w / 2.0, 19, text=banner,
-            fill=t["GREEN"], font=(ui_font, 9.5, "bold"),
+            fill=t["GREEN"], font=(ui_font, 10, "bold"),
         )
 
         outer_pad = 14
@@ -292,7 +292,7 @@ def draw_compare_chart(
                 canvas.create_text(
                     x0 - 6, gy,
                     text=_format_tick(y_max * frac, is_float),
-                    anchor="e", fill=t["MUTED"], font=(mono_font, 8.5),
+                    anchor="e", fill=t["MUTED"], font=(mono_font, 9),
                 )
 
             canvas.create_line(x0, pad_t, x0, y0, fill=t["BORDER_BRIGHT"], width=1.2)
@@ -315,12 +315,12 @@ def draw_compare_chart(
                 canvas.create_text(
                     cx, y0 - bh - 4, text=val_txt,
                     anchor="s", fill=t["GREEN"] if is_winner else t["TEXT_SUB"],
-                    font=(mono_font, 8.5, "bold" if is_winner else "normal"),
+                    font=(mono_font, 9, "bold" if is_winner else "normal"),
                 )
                 short_lbl = "PRI" if lbl == "Priority" else lbl
                 canvas.create_text(
                     cx, y0 + 9, text=short_lbl,
-                    anchor="n", fill=t["TEXT"], font=(ui_font, 8.5, "bold"),
+                    anchor="n", fill=t["TEXT"], font=(ui_font, 9, "bold"),
                 )
 
     _create_responsive_canvas(parent, t["CARD"], _render)
@@ -432,7 +432,7 @@ def draw_gantt_chart(
             y2 = pad_t + (r + 1) * row_h - 5
             canvas.create_text(
                 12, (y1 + y2) / 2.0, text=ALGO_SHORT.get(name, name), anchor="w",
-                fill=ALGO_COLORS.get(name, t["TEXT"]), font=(ui_font, 9.5, "bold"),
+                fill=ALGO_COLORS.get(name, t["TEXT"]), font=(ui_font, 10, "bold"),
             )
 
             for pid, start, end, kind in sim_res.timeline:
@@ -450,7 +450,7 @@ def draw_gantt_chart(
                     if seg_w >= 32:
                         canvas.create_text(
                             (x1 + x2) / 2.0, (y1 + y2) / 2.0, text="Idle",
-                            fill=t["MUTED"], font=(ui_font, 8.5),
+                            fill=t["MUTED"], font=(ui_font, 9),
                         )
                     hit_boxes.append((x1, y1, x2, y2, f"CPU Idle [{start} -> {end}] ({dur} ticks)"))
                 elif kind == "CS":
@@ -519,7 +519,7 @@ def draw_instruction_mix_chart(
 
         canvas.create_text(
             16, 18, text=f"x86-64 Instruction Mix ({total:,} instructions)",
-            anchor="w", fill=t["TEXT"], font=(ui_font, 10.5, "bold"),
+            anchor="w", fill=t["TEXT"], font=(ui_font, 11, "bold"),
         )
 
         bar_x1, bar_x2 = 16, w - 16
@@ -581,7 +581,7 @@ def draw_cpu_core_canvas(
         canvas.create_text(
             w / 2.0, h / 2.0,
             text="Run a simulation to step through the CPU core and OS queues tick by tick",
-            fill=t["MUTED"], font=(ui_font, 10.5),
+            fill=t["MUTED"], font=(ui_font, 11),
         )
         return
 
@@ -641,14 +641,14 @@ def draw_cpu_core_canvas(
         )
         canvas.create_text(
             rx2 - 18, qy + 15, text=f"Pri {prio}",
-            anchor="e", fill=t["MUTED"], font=(mono_font, 8.5),
+            anchor="e", fill=t["MUTED"], font=(mono_font, 9),
         )
         qy += 36
 
     if not tk_rec.ready_pids:
         canvas.create_text(
             (rx1 + rx2) / 2.0, top_y + main_h * 0.55,
-            text="Queue Empty", fill=t["MUTED"], font=(ui_font, 9.5),
+            text="Queue Empty", fill=t["MUTED"], font=(ui_font, 10),
         )
 
     # ── CENTER COLUMN: CPU CORE ──────────────────────────────────────
@@ -671,7 +671,7 @@ def draw_cpu_core_canvas(
     canvas.create_text(
         (cx1 + cx2) / 2.0, top_y + 18,
         text=f"CPU Core — {ALGO_SHORT.get(sim_res.algo, sim_res.algo)}",
-        fill=core_glow, font=(ui_font, 10.5, "bold"),
+        fill=core_glow, font=(ui_font, 11, "bold"),
     )
 
     bx1, bx2 = cx1 + 16, cx2 - 16
@@ -685,7 +685,7 @@ def draw_cpu_core_canvas(
         canvas.create_text(
             (bx1 + bx2) / 2.0, by1 + 21,
             text=f"P{tk_rec.running_pid}  •  {pname[:16]}",
-            fill=core_glow, font=(ui_font, 11.5, "bold"),
+            fill=core_glow, font=(ui_font, 12, "bold"),
         )
         canvas.create_text(
             (bx1 + bx2) / 2.0, by1 + 45,
@@ -761,7 +761,7 @@ def draw_cpu_core_canvas(
         )
         canvas.create_text(
             ix1 + 20, by + 12, text=f"P{bpid}  {pname[:14]} (I/O)",
-            anchor="w", fill=t["TEXT"], font=(ui_font, 8.5),
+            anchor="w", fill=t["TEXT"], font=(ui_font, 9),
         )
         by += 28
     if not tk_rec.blocked_pids:
@@ -793,7 +793,7 @@ def draw_cpu_core_canvas(
             canvas, dx, dy, dx + 46, dy + 22,
             radius=7, fill=t["GREEN_BG"], outline=pcol, width=1,
         )
-        canvas.create_text(dx + 23, dy + 11, text=f"P{dpid}", fill=t["GREEN"], font=(mono_font, 8.5, "bold"))
+        canvas.create_text(dx + 23, dy + 11, text=f"P{dpid}", fill=t["GREEN"], font=(mono_font, 9, "bold"))
         dx += 52
 
     # ── BOTTOM TIMELINE WITH PLAYHEAD ────────────────────────────────
@@ -806,7 +806,7 @@ def draw_cpu_core_canvas(
 
     canvas.create_text(
         strip_x1, strip_y1 - 10,
-        text="Execution Playhead", anchor="w", fill=t["MUTED"], font=(ui_font, 8.5, "bold"),
+        text="Execution Playhead", anchor="w", fill=t["MUTED"], font=(ui_font, 9, "bold"),
     )
     for seg_pid, s, e, kind in sim_res.timeline:
         sx1 = strip_x1 + s * scale
